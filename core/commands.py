@@ -1,9 +1,8 @@
-import core.CryostationComm
+import core.CryostationComm as cryo
 from decimal import Decimal
 
 # This implementation of the commands available to control the MI cryostation
 # was taken from "Cryostation Communication Specification 1.21.pdf"
-
 
 # Methods to query parameters from the cryostation
 
@@ -470,3 +469,43 @@ def get_vent_valve_state(connection):
 
 
 # Methods to set parameters of the cryostation
+def set_compressor_speed(connection, speed='0'):
+    pass
+
+def set_case_valve_state(connection, state):
+    #connection.send_command_get_response('SCVC')
+    #connection.send_command_get_response('SCVO')
+    pass
+
+def set_platform_pid(connection, state):
+    #connection.send_command_get_response('SPPF')
+    #connection.send_command_get_response('SPPT')
+    pass
+
+def set_temperature_setpoint(connection, temperature):
+    #connection.send_command_get_response('STSP')
+    pass
+
+# Methods performing tasks
+def start_cool_down(connection):
+    
+    success = False
+    status = ''
+
+    try: 
+        status = connection.send_command_get_response('SCD')
+        success = True
+        if status != 'OK':
+            print(status)
+    except Exception:
+        print('Failed to initiate cooldown')
+    
+    return success, status
+
+def start_standby(connection):
+    #connection.send_command_get_response('SSB')
+    pass
+
+def stop_cool_down():
+    #connection.send_command_get_response('STP')
+    pass
