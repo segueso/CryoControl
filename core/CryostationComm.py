@@ -75,7 +75,7 @@ class CryoComm:
         return ''.join([x.decode('UTF8') for x in chunks])
 
 
-    def send_command_get_response(self, message):
+    def send_command_get_response(self, message: str):
         "CryoComm - Send a message to the Cryostation and receive a response"
 
         self.__send(message)
