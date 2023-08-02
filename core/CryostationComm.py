@@ -67,7 +67,8 @@ class CryoComm:
 				
             # If an empty chunk is read, there is a communication issue
             if chunk == '':
-                raise RuntimeError("CryoComm:Cryostation connection lost on receive")
+                raise RuntimeError(
+                    "CryoComm:Cryostation connection lost on receive")
             chunks.append(chunk)
             received += len(chunk)
 
