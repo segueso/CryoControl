@@ -1,5 +1,4 @@
-# author: Sebastián Guerrero Soriano, guerrers@ethz.ch
-import CryostationComm
+import core.CryostationComm
 import time
 import os
 
@@ -17,5 +16,5 @@ def get_compressor_run_state(connection):
         state = connection.send_command_get_response('GCRS')
         success = True
     except Exception as err:
-        print('Failed toget the compressor run state')
+        print('Failed to get the compressor run state')
     return success, state
