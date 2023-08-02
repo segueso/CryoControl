@@ -23,7 +23,7 @@ def get_alarm_state(connection):
     try:
         state = connection.send_command_get_response('GAS').startswith('T')
         success = True
-    except Exception as err:
+    except Exception:
         print('Failed to get the alarm state')
 
     return success, state
@@ -42,12 +42,23 @@ def get_chamber_pressure(connection):
         try: 
             pressure = Decimal(reply)
             success = True
-        except Exception as err:
+        except Exception:
             print('Failed to read chamber pressure')
-    except Exception as err:
-        print('Failed to get the chamber pressure')
+    except Exception:
+        print('Failed to get chamber pressure')
 
     return success, pressure
+
+# user-defined method, not included in communication protocol
+def get_chamber_pressure_mbar(connection):
+    """GCP - Get Chamber Pressure
+    Returns the MI 'chamber pressure' in mbar or -0.133322 to indicate the 
+    chamber pressure is not available.
+    """
+    success, p_mTorr = get_chamber_pressure(connection)
+    conv = Decimal('1.33322')
+    return success, conv*p_mTorr
+
 
 def get_compressor_return_pressure(connection):
     """GCRP - Get Compressor Return Pressure
@@ -56,14 +67,19 @@ def get_compressor_return_pressure(connection):
     """
     success = False
     reply = ''
+    pressure = 0.0
 
     try:
         reply = connection.send_command_get_response('GCRP')
-        success = True
-    except Exception as err:
-        print('Failed to get the compressor return pressure')
+        try:
+            pressure = Decimal(reply)
+            success = True
+        except Exception:
+            print('Failed to read compressor return pressure')
+    except Exception:
+        print('Failed to get compressor return pressure')
 
-    return success, reply
+    return success, pressure
 
 def get_compressor_run_state(connection):
     """GCRS - Get Compressor Run State
@@ -75,8 +91,8 @@ def get_compressor_run_state(connection):
     try:
         state = connection.send_command_get_response('GCRS')
         success = True
-    except Exception as err:
-        print('Failed to get the compressor run state')
+    except Exception:
+        print('Failed to get compressor run state')
 
     return success, state
 
@@ -87,14 +103,19 @@ def get_compressor_speed(connection):
     """
     success = False
     reply = ''
+    speed = 0.0
 
     try:
         reply = connection.send_command_get_response('GCS')
-        success = True
-    except Exception as err:
-        print('Failed to get the compressor speed')
+        try:
+            speed = Decimal(reply) 
+            success = True
+        except Exception:
+            print('Failed to read comressor speed')
+    except Exception:
+        print('Failed to get compressor speed')
 
-    return success, reply
+    return success, speed
 
 def get_compressor_supply_pressure(connection):
     """GCSP - Get Compressor Supply Pressure
@@ -103,14 +124,19 @@ def get_compressor_supply_pressure(connection):
     """
     success = False
     reply = ''
+    pressure = 0.0
 
     try:
         reply = connection.send_command_get_response('GCSP')
-        success = True
-    except Exception as err:
-        print('Failed to get the compressor supply pressure')
+        try:
+            pressure = Decimal(reply) 
+            success = True
+        except Exception:
+            print('Failed to read compressor supply pressure')
+    except Exception:
+        print('Failed to get compressor supply pressure')
 
-    return success, reply
+    return success, pressure
 
 def get_case_valve_state(connection):
     """GCVS - Get Case Valve State
@@ -122,7 +148,7 @@ def get_case_valve_state(connection):
     try:
         reply = connection.send_command_get_response('GCVS')
         success = True
-    except Exception as err:
+    except Exception:
         print('Failed to get the case valve state')
 
     return success, reply
@@ -134,14 +160,19 @@ def get_head_speed(connection):
     """
     success = False
     reply = ''
+    speed = 0.0
 
     try:
         reply = connection.send_command_get_response('GHS')
-        success = True
-    except Exception as err:
+        try:
+            speed = Decimal(reply)
+            success = True
+        except Exception:
+            print('Failed to read the cold head speed')
+    except Exception:
         print('Failed to get the cold head speed')
 
-    return success, reply
+    return success, speed
 
 def get_idle_state(connection):
     """GIS - Get Idle State 
@@ -154,8 +185,8 @@ def get_idle_state(connection):
     try:
         state = connection.send_command_get_response('GIS').startswith('T')
         success = True
-    except Exception as err:
-        print('Failed to get the idle state')
+    except Exception:
+        print('Failed to get idle state')
 
     return success, state
 
@@ -166,14 +197,19 @@ def get_platform_heater_power(connection):
     """
     success = False
     reply = ''
+    power = 0.0
 
     try:
         reply = connection.send_command_get_response('GPHP')
-        success = True
-    except Exception as err:
-        print('Failed to get the platform heater power')
+        try:
+            power = Decimal(reply)
+            success = True
+        except Exception:
+            print('Failed to read platform heater power')
+    except Exception:
+        print('Failed to get platform heater power')
 
-    return success, reply
+    return success, power
 
 def get_platform_pid_mode(connection):
     """GPP - Get Platform Pid mode
@@ -186,8 +222,8 @@ def get_platform_pid_mode(connection):
     try:
         state = connection.send_command_get_response('GPP').startswith('T')
         success = True
-    except Exception as err:
-        print('Failed to get the platform PID mode')
+    except Exception:
+        print('Failed to get platform PID mode')
 
     return success, state
 
@@ -205,10 +241,10 @@ def get_platform_stability(connection):
         try:
             stability = Decimal(reply) 
             success = True
-        except Exception as err:
-            print('Failed to read the platform stability')
-    except Exception as err:
-        print('Failed to get the platform stability')
+        except Exception:
+            print('Failed to read platform stability')
+    except Exception:
+        print('Failed to get platform stability')
 
     return success, stability
 
@@ -219,14 +255,19 @@ def get_platform_temperature(connection):
     """
     success = False
     reply = ''
+    temperature = 0.0
 
     try:
         reply = connection.send_command_get_response('GPT')
-        success = True
-    except Exception as err:
-        print('Failed to get the platform stability')
+        try:
+            temperature = Decimal(reply) 
+            success = True
+        except Exception:
+            print('Failed to get platform stability')
+    except Exception:
+        print('Failed to get platform stability')
 
-    return success, reply
+    return success, temperature
 
 def get_stage1_heater_power(connection):
     """GS1HP - Get Stage 1 Heater Power
@@ -242,10 +283,10 @@ def get_stage1_heater_power(connection):
         try:
             power = Decimal(reply)
             success = True
-        except Exception as err:
-            print('Failed to read the stage 1 heater power')
-    except Exception as err:
-        print('Failed to get the stage 1 heater power')
+        except Exception:
+            print('Failed to read stage 1 heater power')
+    except Exception:
+        print('Failed to get stage 1 heater power')
 
     return success, power
 
@@ -263,10 +304,10 @@ def get_stage1_temperature(connection):
         try:
             temperature = Decimal(reply)
             success = True
-        except Exception as err:
-            print('Failed to read the stage 1 temperature')
-    except Exception as err:
-        print('Failed to get the stage 1 temperature')
+        except Exception:
+            print('Failed to read stage 1 temperature')
+    except Exception:
+        print('Failed to get stage 1 temperature')
 
     return success, temperature
 
@@ -284,10 +325,10 @@ def get_stage2_heater_power(connection):
         try:
             power = Decimal(reply)
             success = True
-        except Exception as err:
-            print('Failed to read the stage 2 heater power')
-    except Exception as err:
-        print('Failed to get the stage 2 heater power')
+        except Exception:
+            print('Failed to read stage 2 heater power')
+    except Exception:
+        print('Failed to get stage 2 heater power')
 
     return success, power
 
@@ -305,10 +346,10 @@ def get_stage1_temperature(connection):
         try:
             temperature = Decimal(reply)
             success = True
-        except Exception as err:
-            print('Failed to read the stage 2 temperature')
-    except Exception as err:
-        print('Failed to get the stage 2 temperature')
+        except Exception:
+            print('Failed to read stage 2 temperature')
+    except Exception:
+        print('Failed to get stage 2 temperature')
 
     return success, temperature
 
@@ -325,9 +366,9 @@ def get_setpoint(connection):
         try:
             setpoint = Decimal(reply)
             success = True
-        except Exception as err:
+        except Exception:
             print('Failed to read the current setpoint')
-    except Exception as err:
+    except Exception:
         print('Failed to get the current setpoint')
 
     return success, setpoint
@@ -346,10 +387,10 @@ def get_user_stability(connection):
         try:
             stability = Decimal(reply) 
             success = True
-        except Exception as err:
-            print('Failed to read the user stability')
-    except Exception as err:
-        print('Failed to get the user stability')
+        except Exception:
+            print('Failed to read user temperature stability')
+    except Exception :
+        print('Failed to get user temperature stability')
 
     return success, stability
 
@@ -367,9 +408,9 @@ def get_user_temperature(connection):
         try:
             temperature = Decimal(reply)
             success = True
-        except Exception as err:
+        except Exception:
             print('Failed to read the user temperature')
-    except Exception as err:
+    except Exception:
         print('Failed to get the user temperature')
 
     return success, temperature
@@ -390,9 +431,9 @@ def get_user_setpoint(connection):
         try:
             setpoint = Decimal(reply)
             success = True
-        except Exception as err:
+        except Exception:
             print('Failed to read the current user setpoint')
-    except Exception as err:
+    except Exception:
         print('Failed to get the current user setpoint')
 
     return success, setpoint
@@ -407,7 +448,7 @@ def get_vacuum_pump_state(connection):
     try:
         state = connection.send_command_get_response('GVPS')
         success = True
-    except Exception as err:
+    except Exception:
         print('Failed to get the vacuum pump state')
 
     return success, state
@@ -422,9 +463,10 @@ def get_vent_valve_state(connection):
     try:
         state = connection.send_command_get_response('GVVS')
         success = True
-    except Exception as err:
+    except Exception:
         print('Failed to get the vent valve state')
 
     return success, state
+
 
 # Methods to set parameters of the cryostation
