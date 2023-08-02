@@ -16,7 +16,7 @@ if __name__ == "__main__":
         exit(1)
 
     print("Welcome to the CryoControl python interface of the vartma cryostation\n")
-    print("The current run state of the compressor is {0}".format(get_compressor_run_state(cryo_connection)))
+    print("The current run state of the compressor is {0}".format(get_compressor_run_state(cryo_connection)[1]))
     print("Exiting... please wait")
     sleep(3)
     exit(1)
