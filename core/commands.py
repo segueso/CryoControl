@@ -1,5 +1,6 @@
 import core.CryostationComm as cryo
 from decimal import Decimal
+from tools.common import check_range
 
 # This implementation of the commands available to control the MI cryostation
 # was taken from "Cryostation Communication Specification 1.21.pdf"
@@ -482,9 +483,27 @@ def set_platform_pid(connection, state):
     #connection.send_command_get_response('SPPT')
     pass
 
-def set_temperature_setpoint(connection, temperature):
-    #connection.send_command_get_response('STSP')
-    pass
+def set_platform_setpoint(connection: cryo.CryoComm, setpoint: str):
+    readback = 0.0
+    reply = ''
+    status = False
+
+    # check the setpoint value is in allowed range
+    if check_range(Decimal(setpoint), Decimal('2.00'), Decimal('350.00')):
+        try:
+            reply = connection.send_command_get_response('STSP' + str(setpoint))
+            status = reply.startswith('OK')
+            if status:
+                try:
+                    readback = Decimal(reply[27:])
+                except Exception as err:
+                    print('Failed to read back platform target temperature')
+        except Exception:
+            print('Failed to set platform target temperature')
+    else:
+        raise ValueError('Setpoint must be in the range 2.00 to 350.00')
+
+    return readback
 
 # Methods performing tasks
 def start_cool_down(connection):
