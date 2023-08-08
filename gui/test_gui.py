@@ -1,5 +1,7 @@
 import sys
+import os
 from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel, QPushButton
+from PyQt5.QtGui import QIcon
 
 # Dummy function to simulate server data retrieval
 def get_server_data():
@@ -14,6 +16,9 @@ class ServerDataDisplay(QWidget):
     def init_ui(self):
         self.setWindowTitle('vartma - CryoControl')
         self.setGeometry(100, 100, 300, 150)
+
+        app_icon = QIcon(os.path.abspath('gfx/icons/CryoControl_icon.png'))
+        self.setWindowIcon(app_icon)
 
         layout = QVBoxLayout()
 
