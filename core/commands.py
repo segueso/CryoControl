@@ -610,9 +610,27 @@ def set_user_pid_d(connection: cryo.CryoComm, time: Decimal):
     pass
 
 def set_user_pid(connection: cryo.CryoComm, state: bool):
-    # connection.send_command_get_response('SUPF')
-    # connection.send_command_get_response('SUPT')
-    pass
+    success = False
+    status = ''
+
+    if state:
+        try: 
+            status = connection.send_command_get_response('SUPT')
+            success = status.startswith('OK')
+            if not success:
+                raise CryoError(status)
+        except Exception:
+            print('Failed to set the user PID mode to True')
+    else:
+        try: 
+            status = connection.send_command_get_response('SUPF')
+            success = status.startswith('OK')
+            if not success:
+                raise CryoError(status)
+        except Exception:
+            print('Failed to set the user PID mode to False')
+    
+    return success, status
 
 def set_user_pid_i(connection: cryo.CryoComm, freq: Decimal):
     # connection.send_command_get_response('SUPIF' + str(freq))
@@ -647,9 +665,27 @@ def set_user_setpoint(connection: cryo.CryoComm, setpoint: Decimal):
     
 
 def set_vacuum_pump(connection: cryo.CryoComm, state: bool):
-    # connection.send_command_get_response('SVPR')
-    # connection.send_command_get_response('SVPS')
-    pass
+    success = False
+    status = ''
+
+    if state:
+        try: 
+            status = connection.send_command_get_response('SVPR')
+            success = status.startswith('OK')
+            if not success:
+                raise CryoError(status)
+        except Exception:
+            print('Failed to start the vacuum pump')
+    else:
+        try: 
+            status = connection.send_command_get_response('SVPS')
+            success = status.startswith('OK')
+            if not success:
+                raise CryoError(status)
+        except Exception:
+            print('Failed to stop the vacuum pump')
+    
+    return success, status
 
 
 # Methods performing tasks
