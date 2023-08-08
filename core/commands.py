@@ -55,7 +55,7 @@ def get_chamber_pressure_mbar(connection: cryo.CryoComm):
     Returns the MI 'chamber pressure' in mbar or -0.133322 to indicate the 
     chamber pressure is not available.
     """
-    success, p_mTorr = get_chamber_pressure(connection: cryo.CryoComm)
+    success, p_mTorr = get_chamber_pressure(connection)
     conv = Decimal('1.33322')
     return success, conv*p_mTorr
 
