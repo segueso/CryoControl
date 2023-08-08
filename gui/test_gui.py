@@ -12,7 +12,7 @@ class ServerDataDisplay(QWidget):
         self.init_ui()
 
     def init_ui(self):
-        self.setWindowTitle('Server Data Display')
+        self.setWindowTitle('vartma - CryoControl')
         self.setGeometry(100, 100, 300, 150)
 
         layout = QVBoxLayout()
