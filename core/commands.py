@@ -2,6 +2,17 @@ import core.CryostationComm as cryo
 from decimal import Decimal
 from tools.common import check_range
 
+class CryoError(Exception):
+    """Exception raised when code failed to set a value or state on the cryo
+
+    Attributes:
+        message (str): explanation of the error, returned by cryo
+    """
+    
+    def __init__(self, message: str='Error occurred while executing command'):
+        super().__init__(message)
+
+
 # This implementation of the commands available to control the MI cryostation
 # was taken from "Cryostation Communication Specification 1.21.pdf"
 
@@ -476,58 +487,113 @@ def get_vent_valve_state(connection: cryo.CryoComm):
 
 
 # Methods to set parameters of the cryostation
-def set_compressor_speed(connection: cryo.CryoComm, speed='0'):
-    pass
 
-def set_case_valve_state(connection: cryo.CryoComm, state):
-    #connection.send_command_get_response('SCVC')
-    #connection.send_command_get_response('SCVO')
-    pass
+def set_compressor_speed(connection: cryo.CryoComm, speed: str='0'):
+    readback = ''
+    success = False
+    status = ''
+
+    if check_range(Decimal(speed), Decimal('0'), Decimal('7')):
+        try:
+            status = connection.send_command_get_response('SCS' + str(speed))
+            success = status.startswith('OK')
+            # compressor set to valid programm
+            if success and Decimal(speed)!=Decimal('0'):
+                readback = status[17:]
+            # compressor set to off    
+            elif success and Decimal(speed)==Decimal('0'):
+                readback = status[4:]
+            # error
+            else:
+                raise CryoError(status)
+        except Exception:
+            print('Failed to set compressor speed')
+    else:
+        raise ValueError('The speed programm is not valid')
+    
+    return success, readback
+
+def set_case_valve_state(connection: cryo.CryoComm, state: bool):
+    """Set the case valve state
+
+    Args:
+        connection (cryo.CryoComm): Cryostation TCP server
+        state (bool): open (True) or closed (False)
+
+    Raises:
+        CryoError: Error: Invalid case valve state
+
+    Returns:
+        bool: success state of executed method
+        string: reply from the cryostation
+    """
+    success = False
+    status = ''
+
+    if state:
+        try: 
+            status = connection.send_command_get_response('SCVO')
+            success = status.startswith('OK')
+            if not success:
+                raise CryoError(status)
+        except Exception:
+            print('Failed to open the case valve')
+    else:
+        try: 
+            status = connection.send_command_get_response('SCVC')
+            success = status.startswith('OK')
+            if not success:
+                raise CryoError(status)
+        except Exception:
+            print('Failed to close the case valve')
+    
+    return success, status
 
 def set_platform_pid(connection: cryo.CryoComm, state: bool):
-    """_Set the platform PID mode to the specified state
+    """Set the platform PID mode to the specified state
 
     Args:
         connection (cryo.CryoComm): Cryostation TCP server
         state (bool): state to set the platform PID
 
     Returns:
-        string: 
+        bool: success state of the executed method
+        string: reply form the cryostation
     """
     success = False
-    reply = ''
-   
+    status = ''
 
     if state:
         try: 
-            reply = connection.send_command_get_response('SPPT')
-            success = reply.startswith('OK')
+            status = connection.send_command_get_response('SPPT')
+            success = status.startswith('OK')
             if not success:
-                print (reply)
+                raise CryoError(status)
         except Exception:
             print('Failed to set the platform PID mode to True')
     else:
         try: 
-            reply = connection.send_command_get_response('SPPF')
-            success = reply.startswith('OK')
+            status = connection.send_command_get_response('SPPF')
+            success = status.startswith('OK')
             if not success:
-                print(reply)
+                raise CryoError(status)
         except Exception:
             print('Failed to set the platform PID mode to False')
     
-    pass
+    return success, status
 
-def set_platform_setpoint(connection: cryo.CryoComm, setpoint: str):
-    readback = 0.0
+def set_platform_setpoint(connection: cryo.CryoComm, setpoint: Decimal):
+    readback = Decimal('0.0')
     reply = ''
-    status = False
+    success = False
 
     # check the setpoint value is in allowed range
-    if check_range(Decimal(setpoint), Decimal('2.00'), Decimal('350.00')):
+    if check_range(setpoint, Decimal('2.00'), Decimal('350.00')):
         try:
             reply = connection.send_command_get_response('STSP' + str(setpoint))
-            status = reply.startswith('OK')
-            if status:
+            success = reply.startswith('OK')
+            # read the set target temperature back
+            if success:
                 try:
                     readback = Decimal(reply[27:])
                 except Exception as err:
@@ -537,10 +603,58 @@ def set_platform_setpoint(connection: cryo.CryoComm, setpoint: str):
     else:
         raise ValueError('Setpoint must be in the range 2.00 to 350.00')
 
-    return readback
+    return success, readback
+
+def set_user_pid_d(connection: cryo.CryoComm, time: Decimal):
+    # connection.send_command_get_response('SUPDT' + str(time))
+    pass
+
+def set_user_pid(connection: cryo.CryoComm, state: bool):
+    # connection.send_command_get_response('SUPF')
+    # connection.send_command_get_response('SUPT')
+    pass
+
+def set_user_pid_i(connection: cryo.CryoComm, freq: Decimal):
+    # connection.send_command_get_response('SUPIF' + str(freq))
+    pass
+
+def set_user_pid_p(connection: cryo.CryoComm, gain: Decimal):
+    # connection.send_command_get_response('SUPPG' + str(gain))
+    pass
+
+def set_user_setpoint(connection: cryo.CryoComm, setpoint: Decimal):
+    readback = Decimal('0.0')
+    reply = ''
+    success = False
+
+    # check the setpoint value is in allowed range
+    if check_range(setpoint, Decimal('2.00'), Decimal('350.00')):
+        try:
+            reply = connection.send_command_get_response('SUTSP' + str(setpoint))
+            success = reply.startswith('OK')
+            # read the set target temperature back
+            if success:
+                try:
+                    readback = Decimal(reply[27:])
+                except Exception as err:
+                    print('Failed to read back user target temperature')
+        except Exception:
+            print('Failed to set user target temperature')
+    else:
+        raise ValueError('Setpoint must be in the range 2.00 to 350.00')
+
+    return success, readback
+    
+
+def set_vacuum_pump(connection: cryo.CryoComm, state: bool):
+    # connection.send_command_get_response('SVPR')
+    # connection.send_command_get_response('SVPS')
+    pass
+
 
 # Methods performing tasks
-def start_cool_down(connection: cryo.CryoComm):
+
+def start_cooldown(connection: cryo.CryoComm):
     
     success = False
     status = ''
@@ -549,16 +663,52 @@ def start_cool_down(connection: cryo.CryoComm):
         status = connection.send_command_get_response('SCD')
         success = True
         if status != 'OK':
-            print(status)
+            raise CryoError(status)
     except Exception:
         print('Failed to initiate cooldown')
     
     return success, status
 
 def start_standby(connection: cryo.CryoComm):
-    #connection.send_command_get_response('SSB')
-    pass
+    
+    success = False
+    status = ''
 
-def stop_cool_down():
-    #connection.send_command_get_response('STP')
-    pass
+    try: 
+        status = connection.send_command_get_response('SSB')
+        success = True
+        if status != 'OK':
+            raise CryoError(status)
+    except Exception:
+        print('Failed to standby')
+
+    return success, status
+
+def stop_process(connection: cryo.CryoComm):
+    
+    success = False
+    status = ''
+
+    try: 
+        status = connection.send_command_get_response('STP')
+        success = True
+        if status != 'OK':
+            raise CryoError(status)
+    except Exception:
+        print('Failed to stop process')
+
+    return success, status
+
+def start_warmup(connection: cryo.CryoComm):
+    success = False
+    status = ''
+
+    try: 
+        status = connection.send_command_get_response('SWU')
+        success = True
+        if status != 'OK':
+            raise CryoError(status)
+    except Exception:
+        print('Failed to initiate warmup')
+    
+    return success, status
