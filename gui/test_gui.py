@@ -1,12 +1,31 @@
 import sys
 import os
-from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel, QPushButton
+import core.CryostationComm as cryo
+from core.commands import get_user_temperature, get_platform_temperature, get_stage1_temperature
+from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel, QPushButton, QTableWidget, QTableWidgetItem
 from PyQt5.QtGui import QIcon
+
+cryo_ip = '192.168.88.99'
+cryo_port = '7773'
+
+# establish cryo connection
+try:
+    cryo_connection = cryo.CryoComm(cryo_ip, cryo_port)
+    print("Successful connection!")
+except:
+    print("Failed to establish connection to the cryostation at {0} on port {1}".format(cryo_ip, cryo_port))
+    exit(1)
 
 # Dummy function to simulate server data retrieval
 def get_server_data():
     # Replace this with your actual code to fetch data from the server
-    return "Sample Server Data"
+    data = []
+    data.append(get_stage1_temperature(cryo_connection)[1]) 
+    data.append('')
+    data.append(get_platform_temperature(cryo_connection)[1])
+    data.append(get_user_temperature(cryo_connection)[1])
+
+    return data
 
 class ServerDataDisplay(QWidget):
     def __init__(self):
@@ -15,17 +34,20 @@ class ServerDataDisplay(QWidget):
 
     def init_ui(self):
         self.setWindowTitle('vartma - CryoControl')
-        self.setGeometry(100, 100, 300, 150)
+        self.setGeometry(100, 100, 400, 200)
 
         app_icon = QIcon(os.path.abspath('gfx/icons/CryoControl_icon.png'))
         self.setWindowIcon(app_icon)
 
         layout = QVBoxLayout()
 
-        self.data_label = QLabel("No data from the server yet.")
-        layout.addWidget(self.data_label)
+        # self.data_label = QLabel("No data from the server yet.")
+        # layout.addWidget(self.data_label)
 
-        update_button = QPushButton("Update Data")
+        self.table = QTableWidget(1, 4)  # 1 row and 4 columns
+        layout.addWidget(self.table)
+
+        update_button = QPushButton("Get current temperatures")
         update_button.clicked.connect(self.update_data)
         layout.addWidget(update_button)
 
@@ -33,7 +55,10 @@ class ServerDataDisplay(QWidget):
 
     def update_data(self):
         data = get_server_data()
-        self.data_label.setText(data)
+        self.table.setRowCount(1)  # Clear existing data
+        for col, value in enumerate(data):
+            item = QTableWidgetItem(value)
+            self.table.setItem(0, col, item)
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
