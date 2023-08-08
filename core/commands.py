@@ -7,7 +7,7 @@ from tools.common import check_range
 
 # Methods to query parameters from the cryostation
 
-def get_alarm_state(connection):
+def get_alarm_state(connection: cryo.CryoComm):
     """GAS - Get Alarm State 
     Indicating the presence or absence of a system error
 
@@ -28,7 +28,7 @@ def get_alarm_state(connection):
 
     return success, state
 
-def get_chamber_pressure(connection):
+def get_chamber_pressure(connection: cryo.CryoComm):
     """GCP - Get Chamber Pressure
     Returns the MI 'chamber pressure' in mTorr or -0.1 to indicate the 
     chamber pressure is not available.
@@ -50,17 +50,17 @@ def get_chamber_pressure(connection):
     return success, pressure
 
 # user-defined method, not included in communication protocol
-def get_chamber_pressure_mbar(connection):
+def get_chamber_pressure_mbar(connection: cryo.CryoComm):
     """GCP - Get Chamber Pressure
     Returns the MI 'chamber pressure' in mbar or -0.133322 to indicate the 
     chamber pressure is not available.
     """
-    success, p_mTorr = get_chamber_pressure(connection)
+    success, p_mTorr = get_chamber_pressure(connection: cryo.CryoComm)
     conv = Decimal('1.33322')
     return success, conv*p_mTorr
 
 
-def get_compressor_return_pressure(connection):
+def get_compressor_return_pressure(connection: cryo.CryoComm):
     """GCRP - Get Compressor Return Pressure
     Returns the current compressor return pressure in MPa or -0.1 to indicate 
     the compressor return pressure is not available.
@@ -81,7 +81,7 @@ def get_compressor_return_pressure(connection):
 
     return success, pressure
 
-def get_compressor_run_state(connection):
+def get_compressor_run_state(connection: cryo.CryoComm):
     """GCRS - Get Compressor Run State
     Returns the current state 'On/Off' of the compressor
     """
@@ -96,7 +96,7 @@ def get_compressor_run_state(connection):
 
     return success, state
 
-def get_compressor_speed(connection):
+def get_compressor_speed(connection: cryo.CryoComm):
     """GCS - Get Compressor Speed
     Returns the current compressor speed in Hz or -0.1 to indicate the 
     compressor speed is not available.
@@ -117,7 +117,7 @@ def get_compressor_speed(connection):
 
     return success, speed
 
-def get_compressor_supply_pressure(connection):
+def get_compressor_supply_pressure(connection: cryo.CryoComm):
     """GCSP - Get Compressor Supply Pressure
     Returns the current compressor supply pressure in MPa or -0.1 to indicate 
     the compressor supply pressure is not available.
@@ -138,7 +138,7 @@ def get_compressor_supply_pressure(connection):
 
     return success, pressure
 
-def get_case_valve_state(connection):
+def get_case_valve_state(connection: cryo.CryoComm):
     """GCVS - Get Case Valve State
     Returns 'Open' or 'Closed' as the current case valve state.
     """
@@ -153,7 +153,7 @@ def get_case_valve_state(connection):
 
     return success, reply
 
-def get_head_speed(connection):
+def get_head_speed(connection: cryo.CryoComm):
     """GHS - Get cold Head Speed
     Returns the current cold head speed in Hz or -0.1 to indicate the cold head
     speed is not available.
@@ -174,7 +174,7 @@ def get_head_speed(connection):
 
     return success, speed
 
-def get_idle_state(connection):
+def get_idle_state(connection: cryo.CryoComm):
     """GIS - Get Idle State 
     Returns True if the system is idle. Returns False if the system is in any 
     automatic or error mode.
@@ -190,7 +190,7 @@ def get_idle_state(connection):
 
     return success, state
 
-def get_platform_heater_power(connection):
+def get_platform_heater_power(connection: cryo.CryoComm):
     """GPHP - Get Platform Heater Power
     Returns the current platform heater power reading in W or -0.100 to 
     indicate the platform heater power is not available.
@@ -211,7 +211,7 @@ def get_platform_heater_power(connection):
 
     return success, power
 
-def get_platform_pid_mode(connection):
+def get_platform_pid_mode(connection: cryo.CryoComm):
     """GPP - Get Platform Pid mode
     Returns True if the Platform PID is on. Returns False if the platform PID 
     is off or the state of the platform PID is unknown.
@@ -227,7 +227,7 @@ def get_platform_pid_mode(connection):
 
     return success, state
 
-def get_platform_stability(connection):
+def get_platform_stability(connection: cryo.CryoComm):
     """GPS - Get Platform Stability
     Returns the current platform stability in Kelvin or -0.10000 to 
     indicate the platform stability is not available.
@@ -248,7 +248,7 @@ def get_platform_stability(connection):
 
     return success, stability
 
-def get_platform_temperature(connection):
+def get_platform_temperature(connection: cryo.CryoComm):
     """GPT - Get Platform Temperature
     Returns the current platform temperature in Kelvin or -0.10000 to 
     indicate the platform temperature is not available.
@@ -269,7 +269,7 @@ def get_platform_temperature(connection):
 
     return success, temperature
 
-def get_stage1_heater_power(connection):
+def get_stage1_heater_power(connection: cryo.CryoComm):
     """GS1HP - Get Stage 1 Heater Power
     Returns the current stage 1 heater power reading in W or -0.100 to 
     indicate the stage 1 heater power is not available.
@@ -290,7 +290,7 @@ def get_stage1_heater_power(connection):
 
     return success, power
 
-def get_stage1_temperature(connection):
+def get_stage1_temperature(connection: cryo.CryoComm):
     """GS1T - Get Stage 1 Temperature
     Returns the current stage 1 temperature in Kelvin or -0.100 to 
     indicate the stage 1 temperature is not available.
@@ -311,7 +311,7 @@ def get_stage1_temperature(connection):
 
     return success, temperature
 
-def get_stage2_heater_power(connection):
+def get_stage2_heater_power(connection: cryo.CryoComm):
     """GS2HP - Get Stage 2 Heater Power
     Returns the current stage 2 heater power reading in W or -0.100 to 
     indicate the stage 2 heater power is not available.
@@ -332,7 +332,7 @@ def get_stage2_heater_power(connection):
 
     return success, power
 
-def get_stage1_temperature(connection):
+def get_stage1_temperature(connection: cryo.CryoComm):
     """GS2T - Get Stage 2 Temperature
     Returns the current stage 2 temperature in Kelvin or -0.100 to 
     indicate the stage 2 temperature is not available.
@@ -353,7 +353,7 @@ def get_stage1_temperature(connection):
 
     return success, temperature
 
-def get_setpoint(connection):
+def get_setpoint(connection: cryo.CryoComm):
     """GTSP - Get Temperature Set Point
     Returns the current temperature set point in Kelvin
     """
@@ -373,7 +373,7 @@ def get_setpoint(connection):
 
     return success, setpoint
 
-def get_user_stability(connection):
+def get_user_stability(connection: cryo.CryoComm):
     """GUS - Get User Stability
     Returns the current user stability in Kelvin or -0.10000 to indicate the 
     user stability is not available.
@@ -394,7 +394,7 @@ def get_user_stability(connection):
 
     return success, stability
 
-def get_user_temperature(connection):
+def get_user_temperature(connection: cryo.CryoComm):
     """GUT - Get User Temperature
     Returns the current user temperature in Kelvin or -0.100 to 
     indicate the user temperature is not available.
@@ -416,7 +416,7 @@ def get_user_temperature(connection):
     return success, temperature
 
 # method implemented, but not sure if it has effect on our system
-def get_user_setpoint(connection):
+def get_user_setpoint(connection: cryo.CryoComm):
     """GUTSP - Get User Temperature Set Point
     Returns the current User module temperature set point in Kelvin
     """
@@ -438,7 +438,7 @@ def get_user_setpoint(connection):
 
     return success, setpoint
 
-def get_vacuum_pump_state(connection):
+def get_vacuum_pump_state(connection: cryo.CryoComm):
     """GVPS - Get Vacuum Pump State
     Returns the current vacuum pump state, 'On/Off'.
     """
@@ -453,9 +453,15 @@ def get_vacuum_pump_state(connection):
 
     return success, state
 
-def get_vent_valve_state(connection):
+def get_vent_valve_state(connection: cryo.CryoComm):
     """GVVS - Get Vent Valve State
     Returns the current vent valve state, 'Open/Closed'.
+
+    Args:
+        connection (_type_): _description_
+
+    Returns:
+        _type_: _description_
     """
     success = False
     state = ''
@@ -470,17 +476,45 @@ def get_vent_valve_state(connection):
 
 
 # Methods to set parameters of the cryostation
-def set_compressor_speed(connection, speed='0'):
+def set_compressor_speed(connection: cryo.CryoComm, speed='0'):
     pass
 
-def set_case_valve_state(connection, state):
+def set_case_valve_state(connection: cryo.CryoComm, state):
     #connection.send_command_get_response('SCVC')
     #connection.send_command_get_response('SCVO')
     pass
 
-def set_platform_pid(connection, state):
-    #connection.send_command_get_response('SPPF')
-    #connection.send_command_get_response('SPPT')
+def set_platform_pid(connection: cryo.CryoComm, state: bool):
+    """_Set the platform PID mode to the specified state
+
+    Args:
+        connection (cryo.CryoComm): Cryostation TCP server
+        state (bool): state to set the platform PID
+
+    Returns:
+        string: 
+    """
+    success = False
+    reply = ''
+   
+
+    if state:
+        try: 
+            reply = connection.send_command_get_response('SPPT')
+            success = reply.startswith('OK')
+            if not success:
+                print (reply)
+        except Exception:
+            print('Failed to set the platform PID mode to True')
+    else:
+        try: 
+            reply = connection.send_command_get_response('SPPF')
+            success = reply.startswith('OK')
+            if not success:
+                print(reply)
+        except Exception:
+            print('Failed to set the platform PID mode to False')
+    
     pass
 
 def set_platform_setpoint(connection: cryo.CryoComm, setpoint: str):
@@ -506,7 +540,7 @@ def set_platform_setpoint(connection: cryo.CryoComm, setpoint: str):
     return readback
 
 # Methods performing tasks
-def start_cool_down(connection):
+def start_cool_down(connection: cryo.CryoComm):
     
     success = False
     status = ''
@@ -521,7 +555,7 @@ def start_cool_down(connection):
     
     return success, status
 
-def start_standby(connection):
+def start_standby(connection: cryo.CryoComm):
     #connection.send_command_get_response('SSB')
     pass
 
