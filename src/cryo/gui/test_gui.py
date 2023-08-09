@@ -20,10 +20,10 @@ except:
 def get_server_data():
     # Replace this with your actual code to fetch data from the server
     data = []
-    data.append(get_stage1_temperature(cryo_connection)[1]) 
+    data.append(str(get_stage1_temperature(cryo_connection)[1]))
     data.append('')
-    data.append(get_platform_temperature(cryo_connection)[1])
-    data.append(get_user_temperature(cryo_connection)[1])
+    data.append(str(get_platform_temperature(cryo_connection)[1]))
+    data.append(str(get_user_temperature(cryo_connection)[1]))
 
     return data
 
