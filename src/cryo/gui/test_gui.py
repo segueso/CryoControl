@@ -3,12 +3,12 @@ import os
 from influxdb import InfluxDBClient 
 
 from cryo.core.CryostationComm import CryoComm
-from cryo.core.commands import get_user_temperature, get_platform_temperature, get_stage1_temperature, get_stage2_temperature
+from cryo.core.commands import get_user_temperature, \
+    get_platform_temperature, get_stage1_temperature, get_stage2_temperature
 
 from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QPushButton, QTableWidget, QTableWidgetItem
 from PyQt5.QtGui import QIcon
-from PyQt5.QtCore import QTimer 
-
+from PyQt5.QtCore import QTimer
 
 cryo_ip = '192.168.88.99'
 cryo_port = '7773'
@@ -22,18 +22,11 @@ except Exception:
     print("Failed to establish connection to the cryostation at {0} on port {1}".format(cryo_ip, cryo_port))
     exit(1)
 
-<<<<<<< HEAD
-
-# Dummy function to simulate server data retrieval
-def get_server_data():
-    # Replace this with your actual code to fetch data from the server
-    data = [str(get_stage1_temperature(cryo_connection)[1]), '', str(get_platform_temperature(cryo_connection)[1]),
-            str(get_user_temperature(cryo_connection)[1])]
-=======
->>>>>>> a5dfc58f9571321da27119ed246ecf62eb9b94fd
 
 def get_server_data():
-    data = [str(get_stage1_temperature(cryo_connection)[1]), str(get_stage2_temperature(cryo_connection)[1]), str(get_platform_temperature(cryo_connection)[1]),
+    data = [str(get_stage1_temperature(cryo_connection)[1]),
+            str(get_stage2_temperature(cryo_connection)[1]),
+            str(get_platform_temperature(cryo_connection)[1]),
             str(get_user_temperature(cryo_connection)[1])]
     return data
 
@@ -41,6 +34,7 @@ def get_server_data():
 class ServerDataDisplay(QWidget):
     def __init__(self):
         super().__init__()
+        self.influx_client = None
         self.table = None
         self.init_ui()
 
@@ -74,7 +68,7 @@ class ServerDataDisplay(QWidget):
 
         self.setLayout(layout)
 
-        self.influx_client = InfluxDBClient(host='https://influxdb.phys.ethz.ch',
+        self.influx_client = InfluxDBClient(host='influxdb.phys.ethz.ch',
                                            port=8086,
                                            username='degenlab_rw',
                                            password='swtCbAKzbmmzdMdpVtH4xiCorAI1jpua',
@@ -86,7 +80,7 @@ class ServerDataDisplay(QWidget):
         for col, value in enumerate(data):
             item = QTableWidgetItem(value+' K')
             self.table.setItem(0, col, item)
-            self.send_to_influxdb(self.table.horizontalHeaderItem(col).text(), value)
+            # self.send_to_influxdb(self.table.horizontalHeaderItem(col).text(), value)
 
     def send_to_influxdb(self, measurement, value):
         data_point = {
