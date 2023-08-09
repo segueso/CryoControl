@@ -9,7 +9,7 @@ cryo_ip = '192.168.88.99'
 cryo_port = '7773'
 
 # establish cryo connection
-try:
+try:    
     cryo_connection = CryoComm(cryo_ip, cryo_port)
     print("Successful connection!")
 except:
