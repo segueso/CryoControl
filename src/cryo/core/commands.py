@@ -345,7 +345,7 @@ def get_stage2_heater_power(connection: cryo.CryoComm):
 
     return success, power
 
-def get_stage1_temperature(connection: cryo.CryoComm):
+def get_stage2_temperature(connection: cryo.CryoComm):
     """GS2T - Get Stage 2 Temperature
     Returns the current stage 2 temperature in Kelvin or -0.100 to 
     indicate the stage 2 temperature is not available.
