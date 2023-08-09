@@ -1,7 +1,7 @@
 import sys
 import os
-import core.CryostationComm as cryo
-from core.commands import get_user_temperature, get_platform_temperature, get_stage1_temperature
+from cryo.core.CryostationComm import CryoComm
+from cryo.core.commands import get_user_temperature, get_platform_temperature, get_stage1_temperature
 from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel, QPushButton, QTableWidget, QTableWidgetItem
 from PyQt5.QtGui import QIcon
 
@@ -10,7 +10,7 @@ cryo_port = '7773'
 
 # establish cryo connection
 try:
-    cryo_connection = cryo.CryoComm(cryo_ip, cryo_port)
+    cryo_connection = CryoComm(cryo_ip, cryo_port)
     print("Successful connection!")
 except:
     print("Failed to establish connection to the cryostation at {0} on port {1}".format(cryo_ip, cryo_port))

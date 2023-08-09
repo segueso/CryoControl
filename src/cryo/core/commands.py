@@ -1,6 +1,8 @@
-import core.CryostationComm as cryo
+import cryo.core.CryostationComm as cryo
+
 from decimal import Decimal
-from tools.common import check_range
+
+from cryo.utils.common import check_range
 
 # This implementation of the commands available to control the MI cryostation
 # was taken from "Cryostation Communication Specification 1.21.pdf"
