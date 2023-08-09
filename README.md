@@ -2,6 +2,9 @@
 This is a python package to control a MI instruments cryostation, as the one used in the var**t**ma experiment of the Spin Physics Group at ETH Zurich.
 
 ## Installation
-Clone the repository to a local directory, create a python environment, e.g. using conda, and run
+1. Create a virtual environment for this project, e.g. using `conda`
+```conda create --name cryo_py310 python=3.10```
 
-``` pip install -e ```
+2. Clone the repository to a local directory named CryoControl
+3. Navigate with the Terminal to the directory you just created and run the following command
+```pip install -e .```
