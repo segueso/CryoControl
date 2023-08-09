@@ -1,6 +1,8 @@
-import core.CryostationComm as cryo
+import cryo.core.CryostationComm as cryo
+
 from decimal import Decimal
-from tools.common import check_range
+
+from cryo.utils.common import check_range
 
 class CryoError(Exception):
     """Exception raised when code failed to set a value or state on the cryo

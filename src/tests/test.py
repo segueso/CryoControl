@@ -1,6 +1,6 @@
-import core.CryostationComm as cryo
+import cryo.core.CryostationComm as cryo
 from time import sleep
-from core.commands import get_platform_temperature
+from cryo.core.commands import get_platform_temperature
 
 cryo_ip = '192.168.88.99'
 cryo_port = '7773'

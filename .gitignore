@@ -1,7 +1,11 @@
-*/__pycache__/*
+*/__pycache__/
+**/__pycache__/
+**/*.egg-info
+*.egg-info
+*.svg
+
 
 # User specific stuff:
 .idea/dictionaries
 .idea/misc.xml
-
-
+.idea/CryoControl.iml
