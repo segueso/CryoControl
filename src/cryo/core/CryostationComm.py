@@ -16,7 +16,7 @@ class CryoComm:
         try:
             self.socket = socket.create_connection((ip, port), timeout=10)
         except Exception as err:
-            print("CryoComm:Connection error - {}".format(err))
+            print("CryoComm: Connection error - {}".format(err))
             raise err
 
         self.socket.settimeout(5)
