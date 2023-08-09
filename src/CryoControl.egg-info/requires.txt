@@ -1,0 +1,12 @@
+h5py
+influxdb
+logfmt
+matplotlib
+numpy
+pandas
+PyQt5
+PyQt5-sip
+pyqtgraph==0.13.1
+pyserial
+pytest
+scipy
