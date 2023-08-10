@@ -41,7 +41,7 @@ class ServerDataDisplay(QWidget):
         # Create a QTimer
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_and_send_data)
-        self.timer.start(2000)  # 2000 milliseconds (2 seconds)
+        self.timer.start(10e3)  # 10s
 
     def init_ui(self):
         self.setWindowTitle('vartma - CryoControl')
@@ -69,10 +69,15 @@ class ServerDataDisplay(QWidget):
         self.setLayout(layout)
 
         self.influx_client = InfluxDBClient(host='influxdb.phys.ethz.ch',
-                                           port=8086,
-                                           username='degenlab_rw',
-                                           password='swtCbAKzbmmzdMdpVtH4xiCorAI1jpua',
-                                           database='degenlab_hpt_c3_vartma')
+                                            port=443,
+                                            username='degenlab_rw',
+                                            password='swtCbAKzbmmzdMdpVtH4xiCorAI1jpua',
+                                            database='degenlab_hpt_c3_vartma',
+                                            ssl=True,
+                                            verify_ssl=True,
+                                            retries=0,
+                                            timeout=5,
+                                            )
 
     def update_and_send_data(self):
         data = get_server_data()
@@ -80,13 +85,13 @@ class ServerDataDisplay(QWidget):
         for col, value in enumerate(data):
             item = QTableWidgetItem(value+' K')
             self.table.setItem(0, col, item)
-            # self.send_to_influxdb(self.table.horizontalHeaderItem(col).text(), value)
+            self.send_to_influxdb(self.table.horizontalHeaderItem(col).text(), float(value))
 
     def send_to_influxdb(self, measurement, value):
         data_point = {
             "measurement": measurement,
             "fields": {
-                "value": value
+                "temperature": value
             }
         }
         self.influx_client.write_points([data_point])
