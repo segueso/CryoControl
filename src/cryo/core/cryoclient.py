@@ -1,6 +1,6 @@
 from cryo.core.cryocomm import CryoComm
 
-def connect(ip: str='192.168.88.99', port: str='7773'):
+def connect_cryo(ip: str='192.168.88.99', port: int=7773):
 
     cryo_ip = ip
     cryo_port = port
