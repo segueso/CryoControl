@@ -1,4 +1,4 @@
-import sys
+import sys, os
 import typing
 from PyQt5 import QtCore
 
@@ -16,6 +16,7 @@ from cryo.gui.influxwidget import InfluxWidget
 class MainWindow(QWidget):
     long_name = 'vartma - CryoControl'
     short_name = 'CryoControl'
+    script_dir = os.path.dirname(os.path.abspath(__file__))
 
     def __init__(self):
         super().__init__()
