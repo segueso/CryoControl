@@ -1,10 +1,8 @@
 import sys
-import typing
-from PyQt5 import QtCore
 
+from PyQt5 import QtCore
 from PyQt5.QtCore import Qt
-from PyQt5.QtWidgets import (QAction, QGridLayout, QWidget, QApplication, 
-                             QGroupBox)
+from PyQt5.QtWidgets import (QGridLayout, QWidget, QApplication)
 from PyQt5.QtGui import QIcon
 
 from cryo.gui.cryowidget import CryoWidget
@@ -46,6 +44,7 @@ class MainWindow(QWidget):
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
+    app.setStyle('Fusion')
     window = MainWindow()
     window.show()
     sys.exit(app.exec_())
