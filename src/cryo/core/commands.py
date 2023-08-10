@@ -1,4 +1,4 @@
-import cryo.core.CryostationComm as cryo
+import cryo.core.cryocomm as cryo
 
 from decimal import Decimal
 
