@@ -6,7 +6,8 @@ from cryo.core.CryostationComm import CryoComm
 from cryo.core.commands import get_user_temperature, \
     get_platform_temperature, get_stage1_temperature, get_stage2_temperature
 
-from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QPushButton, QTableWidget, QTableWidgetItem
+from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QPushButton, \
+    QTableWidget, QTableWidgetItem
 from PyQt5.QtGui import QIcon
 from PyQt5.QtCore import QTimer
 
@@ -45,7 +46,7 @@ class ServerDataDisplay(QWidget):
 
     def init_ui(self):
         self.setWindowTitle('vartma - CryoControl')
-        self.setGeometry(100, 100, 400, 200)
+        self.setGeometry(100, 100, 600, 150)
 
         script_dir = os.path.dirname(os.path.abspath(__file__))
         icon_dir = os.path.join(script_dir, '..', 'gfx', 'icons', 'CryoControl_icon.png')
