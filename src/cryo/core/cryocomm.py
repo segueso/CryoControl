@@ -1,8 +1,8 @@
-#!/usr/bin/env python3
 import socket
 
+
 class CryoComm:
-    "Class to provide python communication with a Cryostation"
+    "Class to provide python communication with a MI Cryostation"
 
 
     def __init__(self, ip='localhost', port=7773):
@@ -16,14 +16,13 @@ class CryoComm:
         try:
             self.socket = socket.create_connection((ip, port), timeout=10)
         except Exception as err:
-            print("CryoComm: Connection error - {}".format(err))
-            raise err
+            raise ConnectionError('CryoComm: connection failed - {}'.format(err))
 
         self.socket.settimeout(5)
 
 
-    def __send(self, message):
-        "CryoComm - Send a message to the Cryostation"
+    def __send(self, message: str):
+        "Private method to send a message to the cryostation"
 
         total_sent = 0
 
@@ -40,12 +39,12 @@ class CryoComm:
 
             # If sent is zero, there is a communication issue
             if sent == 0:
-                raise RuntimeError("CryoComm:Cryostation connection lost on send")
+                raise RuntimeError("CryoComm: connection lost on send")
             total_sent = total_sent + sent
 
 
     def __receive(self):
-        "CryoComm - Receive a message from the Cryostation"
+        "Private method to receive a message from the Cryostation"
 
         chunks = []
         received = 0
@@ -54,7 +53,7 @@ class CryoComm:
         try:
             message_length = int(self.socket.recv(2).decode('UTF8'))
         except Exception as err:
-            print("CryoComm:Receive message length communication error - {}".format(err))
+            print("CryoComm: error reading message length of reply - {}".format(err))
             raise err
 
         # Read the message
@@ -62,13 +61,12 @@ class CryoComm:
             try:
                 chunk = self.socket.recv(message_length - received)
             except Exception as err:
-                print("CryoComm:Receive communication error - {}".format(err))
+                print("CryoComm: communication error upon reading - {}".format(err))
                 raise err
 				
             # If an empty chunk is read, there is a communication issue
             if chunk == '':
-                raise RuntimeError(
-                    "CryoComm:Cryostation connection lost on receive")
+                raise RuntimeError("CryoComm: connection lost on receive")
             chunks.append(chunk)
             received += len(chunk)
 
