@@ -1,0 +1,127 @@
+{
+    "name": "cryostation",
+    "connection": {
+        "ip": "192.168.88.99",
+        "port": 7773
+    },
+    "components": {
+        "temperatures": {
+            "Stage 1": {
+                "symbol": "T<sub>St1</sub>",
+                "unit": "K",
+                "stability": "False",
+                "PID": "False",
+                "MI denomination": "Stage 1"
+            },
+            "Stage 2": {
+                "symbol": "T<sub>St2</sub>",
+                "unit": "K",
+                "stability": "False",
+                "PID": "False",
+                "MI denomination": "Stage 2"
+            },
+            "Platform": {
+                "symbol": "T<sub>P</sub>",
+                "unit": "K",
+                "stability": "True",
+                "PID": "True",
+                "MI denomination": "Platform"
+            },
+            "stability": "True",
+            "Sample": {
+                "symbol": "T<sub>S</sub>",
+                "unit": "K",
+                "stability": "True",
+                "PID": "True",
+                "MI denomination": "User"
+            }
+        },
+        "heaters" : {
+            "Stage 1": {
+                "unit": "W",
+                "MI denomination": "Stage 1"
+            },
+            "Stage 2": {
+                "unit": "W",
+                "MI denomination":"Stage 2"
+            },
+            "Platform": {
+                "unit": "W",
+                "MI denomination": "Platform"
+            },
+            "Sample": {
+                "unit": "W",
+                "MI denomination": "User"
+            }
+        },
+        "compressor": {
+            "status": {
+                "type": "bool"
+            },
+            "speed": {
+                "0": {
+                    "name": "OFF",
+                    "C": 0,
+                    "H": 0,
+                    "unit": "Hz"
+                },
+                "1": {
+                    "name": "Starup",
+                    "C": 14,
+                    "H": 70,
+                    "unit": "Hz"
+                },
+                "2": {
+                    "name": "Low",
+                    "C": 14,
+                    "H": 40,
+                    "unit": "Hz"
+                },
+                "3": {
+                    "name": "Normal 1",
+                    "C": 20,
+                    "H": 70,
+                    "unit": "Hz"
+                },
+                "4": {
+                    "name": "Normal 2",
+                    "C": 18,
+                    "H": 60,
+                    "unit": "Hz"
+                },
+                "5": {
+                    "name": "Normal 3",
+                    "C": 22,
+                    "H": 50,
+                    "unit": "Hz"
+                },
+                "6": {
+                    "name": "High 1",
+                    "C": 25,
+                    "H": 70,
+                    "unit": "Hz"
+                },
+                "7": {
+                    "name": "OFF",
+                    "C": 30,
+                    "H": 70,
+                    "unit": "Hz"
+                }
+            }, 
+            "pressures": {
+                "return": {
+                    "type": "value",
+                    "unit": "MPa"
+                }, 
+                "supply": {
+                    "type": "value",
+                    "unit": "MPa"
+                }
+            }
+        },
+        "chamber": {
+
+        }
+    }
+    
+}
