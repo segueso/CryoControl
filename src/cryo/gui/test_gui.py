@@ -100,6 +100,7 @@ class ServerDataDisplay(QWidget):
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
+    app.setStyle('Fusion')
     window = ServerDataDisplay()
     window.show()
     sys.exit(app.exec_())
