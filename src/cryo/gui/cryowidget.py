@@ -81,6 +81,12 @@ class CryoWidget(QWidget):
 
         layout.addWidget(tabs)
         self.setLayout(layout)
+
+    def _add_tab_widget(self):
+        pass
+
+    def _add_tab_content(self):
+        pass
     
     def update_data(self):
         self.vals_l1.setText(str(round(295.2 + np.random.random(), 2))+' K')
