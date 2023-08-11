@@ -2,7 +2,7 @@ import sys
 import os
 from influxdb import InfluxDBClient 
 
-from cryo.core.CryostationComm import CryoComm
+from cryo.core.cryocomm import CryoComm
 from cryo.core.commands import get_user_temperature, \
     get_platform_temperature, get_stage1_temperature, get_stage2_temperature
 

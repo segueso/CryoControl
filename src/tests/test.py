@@ -1,4 +1,4 @@
-import cryo.core.CryostationComm as cryo
+import cryo.core.cryocomm as cryo
 from time import sleep
 from cryo.core.commands import get_platform_temperature
 
