@@ -7,29 +7,36 @@
     "components": {
         "temperatures": {
             "Stage 1": {
+                "name": "Stage 1",
                 "symbol": "T<sub>St1</sub>",
+                "type": "value",
                 "unit": "K",
                 "stability": "False",
                 "PID": "False",
                 "MI denomination": "Stage 1"
             },
             "Stage 2": {
+                "name": "Stage 2",
                 "symbol": "T<sub>St2</sub>",
+                "type": "value",
                 "unit": "K",
                 "stability": "False",
                 "PID": "False",
                 "MI denomination": "Stage 2"
             },
             "Platform": {
+                "name": "Platform",
                 "symbol": "T<sub>P</sub>",
+                "type": "value",
                 "unit": "K",
                 "stability": "True",
                 "PID": "True",
                 "MI denomination": "Platform"
             },
-            "stability": "True",
             "Sample": {
+                "name": "Sample",
                 "symbol": "T<sub>S</sub>",
+                "type": "value",
                 "unit": "K",
                 "stability": "True",
                 "PID": "True",
@@ -38,18 +45,30 @@
         },
         "heaters" : {
             "Stage 1": {
+                "name": "Stage 1",
+                "symbol": "P<sub>St1</sub>",
+                "type": "value",
                 "unit": "W",
                 "MI denomination": "Stage 1"
             },
             "Stage 2": {
+                "name": "Stage 2",
+                "symbol": "P<sub>St2</sub>",
+                "type": "value",
                 "unit": "W",
                 "MI denomination":"Stage 2"
             },
             "Platform": {
+                "name": "Platform",
+                "symbol": "P<sub>P</sub>",
+                "type": "value",
                 "unit": "W",
                 "MI denomination": "Platform"
             },
             "Sample": {
+                "name": "Sample",
+                "symbol": "P<sub>S</sub>",
+                "type": "value",
                 "unit": "W",
                 "MI denomination": "User"
             }
