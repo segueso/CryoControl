@@ -42,7 +42,7 @@ class ServerDataDisplay(QWidget):
         # Create a QTimer
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_and_send_data)
-        self.timer.start(10e3)  # 10s
+        self.timer.start(int(10e3))  # 10s
 
     def init_ui(self):
         self.setWindowTitle('vartma - CryoControl')
