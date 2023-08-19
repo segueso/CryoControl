@@ -3,6 +3,7 @@ from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QLabel, QTabWidget,
 from PyQt5.QtCore import QTimer, pyqtSlot
 
 from cryo.core.cryoclient import connect_cryo
+from cryo.core.config import ApparatusConfig
 import cryo.core.commands as cryo
 
 import numpy as np
@@ -23,6 +24,12 @@ class CryoWidget(QWidget):
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_data)
         self.timer.start(200) # 2s
+
+    def _create_tabs(self):
+        pass
+
+    def _display_data(self):
+        pass
 
     def init_ui(self):
         self.setGeometry(100, 100, 40, 30)
