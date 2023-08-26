@@ -42,7 +42,7 @@ class MainWindow(QWidget):
 
         self.setLayout(layout)
 
-def main(args):
+def main():
     app = QApplication(sys.argv)
     app.setStyle('Fusion')
     window = MainWindow()
