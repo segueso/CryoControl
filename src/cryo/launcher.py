@@ -1,7 +1,7 @@
 from cryo.gui import mainwindow
 
 def main_window_factory(data_path: str, config_path: str):
-    print('correct initialization')
+    print('CryoControl - Correct initialization')
     mainwindow.main()
 
 
