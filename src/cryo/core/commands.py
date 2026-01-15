@@ -386,6 +386,24 @@ def get_setpoint(connection: cryo.CryoComm):
 
     return success, setpoint
 
+# # Does not work -> ask MI
+# def get_user_heater_power(connection: cryo.CryoComm):
+#     success = False
+#     reply = ''
+#     power = 0.0
+
+#     try: 
+#         reply = connection.send_command_get_response('GUHP')
+#         try:
+#             power = Decimal(reply)
+#             success = True
+#         except Exception:
+#             print('Failed to read user heater power')
+#     except Exception:
+#         print('Failed to get user heater power')
+
+#     return success, power
+
 def get_user_stability(connection: cryo.CryoComm):
     """GUS - Get User Stability
     Returns the current user stability in Kelvin or -0.10000 to indicate the 
