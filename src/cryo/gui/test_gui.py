@@ -4,14 +4,16 @@ from influxdb import InfluxDBClient
 
 from cryo.core.cryocomm import CryoComm
 from cryo.core.commands import get_user_temperature, \
-    get_platform_temperature, get_stage1_temperature, get_stage2_temperature
+    get_platform_temperature, get_stage1_temperature, \
+    get_stage2_temperature, get_stage1_heater_power, get_stage2_heater_power, \
+    get_platform_heater_power, get_compressor_run_state, get_compressor_speed, get_head_speed
 
 from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QPushButton, \
     QTableWidget, QTableWidgetItem
 from PyQt5.QtGui import QIcon
 from PyQt5.QtCore import QTimer
 
-cryo_ip = '192.168.88.99'
+cryo_ip = '192.168.88.98'
 cryo_port = '7773'
 
 
@@ -24,13 +26,26 @@ except Exception:
     exit(1)
 
 
-def get_server_data():
-    data = [str(get_stage1_temperature(cryo_connection)[1]),
+def get_temp_data():
+    tmp = [str(get_stage1_temperature(cryo_connection)[1]),
             str(get_stage2_temperature(cryo_connection)[1]),
             str(get_platform_temperature(cryo_connection)[1]),
             str(get_user_temperature(cryo_connection)[1])]
-    return data
+    return tmp
 
+def get_heater_data():
+    pwr = [str(get_stage1_heater_power(cryo_connection)[1]),
+           str(get_stage2_heater_power(cryo_connection)[1]),
+           str(get_platform_heater_power(cryo_connection)[1]), 
+        #    str(get_user_heater_power(cryo_connection)[1]) -> command not defined. Ask MI
+           ]
+    return pwr
+
+def get_compr_data():
+    comp = [str(get_compressor_speed(cryo_connection)[1]),
+            str(get_compressor_run_state(cryo_connection)[1]),
+            str(get_head_speed(cryo_connection)[1])]
+    return comp
 
 class ServerDataDisplay(QWidget):
     def __init__(self):
@@ -60,8 +75,16 @@ class ServerDataDisplay(QWidget):
         # layout.addWidget(self.data_label)
 
         self.table = QTableWidget(1, 4)  # 1 row and 4 columns
-        self.table.setHorizontalHeaderLabels(['Stage 1 $T_{S1}$', 'Stage 2 $T_{S2}$', 'Platform $T_P$', 'Sample $T_S$'])
+        self.table.setHorizontalHeaderLabels(['Stage1', 'Stage2', 'Platform', 'Sample'])
         layout.addWidget(self.table)
+
+        self.heater_table = QTableWidget(1, 4)
+        self.heater_table.setHorizontalHeaderLabels(['Stage1', 'Stage2', 'Platform', 'Sample'])
+        layout.addWidget(self.heater_table)
+
+        self.compr_table = QTableWidget(1, 3)
+        self.compr_table.setHorizontalHeaderLabels(['Compressor_speed', 'Run_State', 'Head_speed'])
+        layout.addWidget(self.compr_table)
 
         # update_button = QPushButton("Get current temperatures")
         # update_button.clicked.connect(self.update_data)
@@ -81,18 +104,28 @@ class ServerDataDisplay(QWidget):
                                             )
 
     def update_and_send_data(self):
-        data = get_server_data()
+        temp = get_temp_data()
+        heaters = get_heater_data()
+        compressor = get_compr_data()
         self.table.setRowCount(1)  # Clear existing data
-        for col, value in enumerate(data):
+        for col, value in enumerate(temp):
             item = QTableWidgetItem(value+' K')
             self.table.setItem(0, col, item)
-            self.send_to_influxdb(self.table.horizontalHeaderItem(col).text(), float(value))
+            self.send_to_influxdb(self.table.horizontalHeaderItem(col).text(), "temperature", float(value))
+        for col, value in enumerate(heaters):
+            item = QTableWidgetItem(value+' W')
+            self.heater_table.setItem(0, col, item)
+            self.send_to_influxdb(self.heater_table.horizontalHeaderItem(col).text(), "heater_power", float(value))
+        for col, value in enumerate(compressor):
+            item = QTableWidgetItem(value)
+            self.compr_table.setItem(0, col, item)
+            self.send_to_influxdb(self.compr_table.horizontalHeaderItem(col).text(), "compressor", value)
 
-    def send_to_influxdb(self, measurement, value):
+    def send_to_influxdb(self, measurement, field: str, value):
         data_point = {
             "measurement": measurement,
             "fields": {
-                "temperature": value
+                field: value
             }
         }
         self.influx_client.write_points([data_point])
